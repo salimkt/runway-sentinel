@@ -55,3 +55,4 @@ footer a { color: var(--accent); }
   .kpis { grid-template-columns: 1fr 1fr; }
 }
 [hidden] { display: none !important; }
+.secret { -webkit-text-security: disc; text-security: disc; }
