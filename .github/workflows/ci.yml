@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit and integration tests
+        run: pytest -q
+      - name: Eval gate (offline, must be 100%)
+        run: python -m runway_sentinel.evals --provider offline
+      - name: Eval gate (Gemini, >= 90%) when a key is configured
+        if: ${{ env.GEMINI_API_KEY != '' }}
+        run: python -m runway_sentinel.evals --provider gemini --report evals/report-gemini.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-reports
+          path: evals/report*.json

@@ -1,0 +1,21 @@
+# Render Blueprint: FastAPI + LangGraph backend. The frontend is on GitHub Pages.
+services:
+  - type: web
+    name: runway-sentinel-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn runway_sentinel.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.7-flash
+      - key: CORS_ORIGINS
+        value: https://salimkt.github.io
+      - key: CHECKPOINT_DB
+        value: /tmp/checkpoints.sqlite

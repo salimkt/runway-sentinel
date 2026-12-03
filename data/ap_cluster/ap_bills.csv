@@ -1,0 +1,10 @@
+bill_id,vendor,category,amount,due_date,deferrable,one_off
+BILL-0001,Stratus Cloud,infrastructure,120000,2026-12-15,False,False
+BILL-0002,Keystone Contractors,professional services,45000,2026-12-15,True,False
+BILL-0003,Stratus Cloud,infrastructure,120000,2027-01-15,False,False
+BILL-0004,Keystone Contractors,professional services,45000,2027-01-15,True,False
+BILL-0005,Stratus Cloud,infrastructure,120000,2027-02-15,False,False
+BILL-0006,Keystone Contractors,professional services,45000,2027-02-15,True,False
+BILL-0007,Stratus Cloud,annual commit true-up,380000,2027-01-20,True,True
+BILL-0008,Quarry Data Platform,annual license renewal,260000,2027-01-20,True,True
+BILL-0009,State tax authority,estimated tax,210000,2027-01-20,False,True

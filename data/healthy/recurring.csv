@@ -1,0 +1,6 @@
+item,direction,amount,day_of_month,discretionary
+Card-paid subscriptions (self-serve),in,340000,3,False
+Office lease,out,85000,1,False
+Paid marketing,out,90000,10,True
+Software subscriptions,out,40000,20,True
+Events and travel,out,25000,25,True

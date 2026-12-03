@@ -1,0 +1,10 @@
+{
+  "name": "Helios Analytics, Inc.",
+  "description": "Fictional 60-person B2B SaaS company (sample data).",
+  "currency": "USD",
+  "as_of": "2026-12-07",
+  "opening_balance": 2000000,
+  "min_cash": 1000000,
+  "credit_line_available": 750000,
+  "credit_line_rate": 0.11
+}
