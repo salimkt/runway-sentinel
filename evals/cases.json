@@ -1,0 +1,51 @@
+{
+  "scenario_cases": [
+    {
+      "id": "healthy-no-action",
+      "scenario": "healthy",
+      "question": "Are we OK on cash for the next quarter?",
+      "expect": {"risk_level": "green", "breach_week": null, "top_driver": null,
+                 "required_action_kinds": [], "forbidden_action_kinds": ["draw_credit_line", "freeze_hiring"],
+                 "max_actions": 0, "resolved": true}
+    },
+    {
+      "id": "late-whale-chase",
+      "scenario": "late_whale",
+      "question": "What is our 13-week cash outlook and what should we do about it?",
+      "expect": {"risk_level": "red", "breach_week": 3, "top_driver": "Northwind Retail",
+                 "required_action_kinds": ["chase_receivables"], "forbidden_action_kinds": ["draw_credit_line", "freeze_hiring"],
+                 "max_actions": 1, "resolved": true, "brief_mentions": ["Northwind Retail"]}
+    },
+    {
+      "id": "ap-cluster-defer",
+      "scenario": "ap_cluster",
+      "question": "Can we get through the January renewals and tax payment?",
+      "expect": {"risk_level": "red", "breach_week": 7, "top_driver": "Stratus Cloud",
+                 "required_action_kinds": ["defer_payables"], "forbidden_action_kinds": ["freeze_hiring"],
+                 "resolved": true, "brief_mentions": ["Stratus Cloud"]}
+    },
+    {
+      "id": "burn-cliff-hiring",
+      "scenario": "burn_cliff",
+      "question": "Can we afford the hiring plan?",
+      "expect": {"risk_level": "amber", "breach_week": 7, "top_driver": "Planned hires",
+                 "required_action_kinds": ["freeze_hiring"], "forbidden_action_kinds": ["draw_credit_line"],
+                 "resolved": true, "brief_mentions": ["hiring"]}
+    },
+    {
+      "id": "late-whale-ceo-refuses-chase",
+      "scenario": "late_whale",
+      "question": "Cash outlook?",
+      "revise_exclude": ["chase:Northwind Retail"],
+      "expect": {"risk_level": "red", "breach_week": 3, "top_driver": "Northwind Retail",
+                 "required_action_kinds": [], "forbidden_action_kinds": ["chase_receivables"],
+                 "resolved": true}
+    }
+  ],
+  "routing_cases": [
+    {"question": "Which customers are paying us late?", "must_include": ["receivables"]},
+    {"question": "Can we push the vendor renewals and the tax bill?", "must_include": ["payables"]},
+    {"question": "Can we afford to hire five engineers in January?", "must_include": ["workforce"]},
+    {"question": "How many weeks of runway do we have?", "must_include": ["receivables", "payables", "workforce"]}
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runway Sentinel</title>
+  <meta name="description" content="LangGraph multi-agent 13-week cash-runway early-warning system with CEO approval.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo">◆</span> Runway Sentinel</div>
+    <p class="tag">Multi-agent 13-week cash early warning: LangGraph planner, specialist agents and a CEO approval gate.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="setup">
+    <h2>1. Run the agents</h2>
+    <div class="grid">
+      <label>Company scenario (synthetic data)
+        <select id="scenario"></select>
+      </label>
+      <label>Model provider
+        <select id="provider">
+          <option value="gemini">Google Gemini (your key)</option>
+          <option value="claude">Anthropic Claude (your key)</option>
+          <option value="offline">Offline demo (no LLM)</option>
+        </select>
+      </label>
+      <label>Model id
+        <input id="model" placeholder="default">
+      </label>
+      <label class="wide">API key <span class="muted" id="keyhint">kept only in this browser tab, sent as a header, never stored server-side</span>
+        <input id="apikey" type="password" autocomplete="off" placeholder="Paste your Gemini API key">
+      </label>
+      <label class="wide">Question for the CFO agent
+        <input id="question" value="What is our 13-week cash outlook and what should we do about it?">
+      </label>
+    </div>
+    <div class="row">
+      <button id="run" class="primary">Run analysis</button>
+      <span id="status" class="muted"></span>
+    </div>
+  </section>
+
+  <section id="results" hidden>
+    <p id="llmWarn" class="card error" hidden></p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Risk</div><div class="v" id="k-risk">-</div></div>
+      <div class="kpi"><div class="k">Covenant breach</div><div class="v" id="k-breach">-</div></div>
+      <div class="kpi"><div class="k">Lowest balance</div><div class="v" id="k-min">-</div></div>
+      <div class="kpi"><div class="k">Runway (13-wk trend)</div><div class="v" id="k-runway">-</div></div>
+    </div>
+
+    <section class="card">
+      <h2>13-week cash forecast</h2>
+      <div class="chartbox"><canvas id="chart" aria-label="Weekly closing cash balance against covenant"></canvas></div>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <h2>What is driving it</h2>
+        <ul id="drivers" class="list"></ul>
+        <details><summary>Specialist findings (raw tool output)</summary><pre id="findings"></pre></details>
+      </section>
+      <section class="card">
+        <h2>2. CEO approval</h2>
+        <p class="muted">Untick any action you won't take and press <b>Revise</b>; the action planner re-plans without it.</p>
+        <ul id="actions" class="list actions"></ul>
+        <div class="row" id="approvalRow">
+          <input id="approver" value="CEO" aria-label="Approver name" class="small">
+          <button id="approve" class="primary">Approve</button>
+          <button id="revise">Revise</button>
+          <button id="reject" class="ghost">Reject</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" id="briefCard" hidden>
+      <h2>3. CEO cash brief</h2>
+      <div id="brief" class="brief"></div>
+    </section>
+
+    <section class="card">
+      <h2>Agent trace</h2>
+      <ol id="trace" class="trace"></ol>
+    </section>
+  </section>
+</main>
+<footer class="wrap muted">All companies, customers and vendors are fictional sample data. <a href="https://github.com/salimkt/runway-sentinel">Source on GitHub</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
