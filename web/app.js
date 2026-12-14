@@ -142,8 +142,12 @@
 
   async function init() {
     $("apikey").value = safeGet(KEY_STORE);
+    // The free-tier server sleeps when idle; say so instead of showing an empty form.
+    const slow = setTimeout(() => setBusy(true, "Waking up the demo server (free tier, up to ~50 s)..."), 1200);
     try {
       const [scs, cfg] = await Promise.all([api("/api/scenarios"), api("/api/config")]);
+      clearTimeout(slow);
+      setBusy(false, "");
       defaults = cfg.default_models;
       $("scenario").innerHTML = scs.map((s) => `<option value="${esc(s.id)}">${esc(s.id.replace("_", " "))} - opening ${money(s.opening_balance)}</option>`).join("");
       $("scenario").value = qs.get("scenario") || "late_whale";
@@ -151,6 +155,7 @@
       syncProvider();
       if (qs.get("autorun")) { await start(); if (qs.get("autoapprove")) await decide("approve"); }
     } catch (e) {
+      clearTimeout(slow);
       fail(new Error(`Cannot reach the API at ${API || location.origin} (${e.message}). On the free Render tier the first call can take ~50s to wake up; retry shortly.`));
     }
   }

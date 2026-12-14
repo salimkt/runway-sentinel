@@ -4,7 +4,7 @@
 
 ![CI](https://github.com/salimkt/runway-sentinel/actions/workflows/ci.yml/badge.svg)
 
-- **Live demo:** https://salimkt.github.io/runway-sentinel/ (GitHub Pages frontend, FastAPI + LangGraph backend on Render). Bring your own Gemini API key, or choose *Offline demo*.
+- **Live demo:** https://salimkt.github.io/runway-sentinel/ (GitHub Pages frontend, FastAPI + LangGraph backend on Render). It opens in *Offline demo* mode, which needs no key; choose Gemini or Claude and paste your own API key to run it with a model.
 - **Stack:** LangGraph · LangChain tools · Gemini / Claude / Ollama / vLLM · FastAPI · SQLite checkpoints · vanilla JS + Chart.js · pytest · GitHub Actions
 
 ![Approval screen](docs/screenshots/1-approval.png)
@@ -100,7 +100,7 @@ make setup     # python3.12 venv + requirements
 make run       # http://localhost:8000
 ```
 
-Open http://localhost:8000, pick a scenario, paste a Gemini key (or choose **Offline demo**) and click **Run analysis**. Approve, revise or reject the plan to get the CEO brief.
+Open http://localhost:8000, pick a scenario and click **Run analysis** (it starts in **Offline demo** mode; choose Gemini or Claude and paste a key to use a model). Approve, revise or reject the plan to get the CEO brief.
 
 Using a local open model with Ollama:
 
