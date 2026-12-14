@@ -23,9 +23,9 @@ jobs:
         run: echo "window.RUNWAY_API_BASE = \"${RUNWAY_API_BASE}\";" > web/config.js
         env:
           RUNWAY_API_BASE: ${{ vars.RUNWAY_API_BASE || 'https://runway-sentinel-api.onrender.com' }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
